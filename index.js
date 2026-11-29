@@ -14,7 +14,7 @@ const origins = (process.env.CORS_ORIGIN || "")
   .map((o) => o.trim())
   .filter(Boolean);
 app.use(cors(origins.length ? { origin: origins } : undefined));
-
+app.options("*", cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
